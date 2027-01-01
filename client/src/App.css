@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #eef0ff; font-family: Barlow, sans-serif; background: linear-gradient(#171a45, #3d2c63 450px, #171a45 1000px) #171a45; }
+main { max-width: 1200px; margin: auto; padding: 1.5rem 1rem; }
+h1, h2, .gauge strong { font-family: "Barlow Condensed", sans-serif; margin: 0; }
+h1 { font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.gauge { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; margin: 0; background: radial-gradient(#242856 60%, transparent 61%), conic-gradient(#ffc75f calc(var(--value) * 1%), #ffffff22 0); align-content: center; }
+.gauge strong { font-size: 3.2rem; line-height: 1; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.summary .meter, .panel { background: #ffffff12; border: 1px solid #ffffff25; border-radius: 16px; padding: 1rem; margin: 0; }
+.banner, .alert, .message { padding: .8rem 1rem; border-radius: 10px; font-weight: 600; }
+.banner, .bad { background: #c62f45; }
+.alert { background: #ff6b6b30; border: 1px solid #ff6b6b; }
+.ok { background: #1f7a5c; }
+.message { position: fixed; bottom: 1rem; right: 1rem; margin: 0; z-index: 2; box-shadow: 0 8px 24px #0006; }
+.layout { display: grid; grid-template-columns: 1fr 310px; gap: 1rem; margin: 1rem 0; }
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+.district { --sky: #8fd3f4; --wall: #4b4f8c; background: #242856; border: 3px solid #ffffff18; border-radius: 20px; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
+.commercial { --sky: #a9b8ff; --wall: #2f5d8a; } .industrial { --sky: #ffc3a0; --wall: #7a4a5c; } .green { --sky: #b5ead7; --wall: #3f7f6b; }
+.body { padding: 1rem; }
+.district.alerting { border-color: #ff6b6b; box-shadow: 0 0 28px #ff6b6b88; }
+.district.flash { border-color: #5ce1ff; box-shadow: 0 0 28px #5ce1ffaa; }
+.scene { display: block; width: 100%; background: var(--sky); }
+.off .scene { filter: brightness(.35) grayscale(.6); }
+.sun { fill: #fff3b0; } .building { fill: var(--wall); } .roof { fill: #e76f61; } .tree { fill: #2e9e6b; }
+.window { fill: #ffe27a; } .off .window { fill: #222; }
+.smog { fill: #6b5a4a; transition: opacity 1s; }
+.road { fill: #2b2d3f; } .lane { stroke: #fff8; stroke-dasharray: 10 8; }
+.car { fill: #ffc75f; animation: drive 6s linear infinite; }
+.car:nth-of-type(odd) { fill: #ff7a90; }
+.smoke { fill: #eee; animation: puff 3s ease-out infinite; }
+@keyframes drive { from { transform: translateX(-20px); } to { transform: translateX(310px); } }
+@keyframes puff { from { transform: translateY(0); opacity: .9; } to { transform: translateY(-22px); opacity: 0; } }
+.tag { background: #c62f45; padding: .4rem .6rem; border-radius: 8px; }
+.meter { display: grid; grid-template-columns: 1fr auto; margin: .6rem 0; }
+.track { grid-column: 1 / -1; height: 9px; border-radius: 9px; background: #ffffff20; overflow: hidden; }
+.track div { height: 100%; transition: width .8s; }
+.low { background: #4ade80; } .medium { background: #facc15; } .high { background: #ff6b6b; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+button { font: inherit; font-weight: 600; padding: .5rem .8rem; border: 0; border-radius: 9px; background: #eef0ff; color: #171a45; cursor: pointer; }
+button:hover:enabled { background: #ffc75f; }
+button:disabled { opacity: .35; cursor: not-allowed; }
+aside ol { list-style: none; padding: 0; max-height: 800px; overflow-y: auto; }
+aside li { background: #ffffff10; padding: .5rem .7rem; margin-bottom: .4rem; border-left: 4px solid; border-radius: 6px; }
+aside time { display: block; font-size: .8rem; opacity: .7; }
+li.action { border-color: #5ce1ff; } li.event { border-color: #ff6b6b; } li.resolved { border-color: #4ade80; }
+.chart svg { width: 100%; height: 190px; }
+.chart line { stroke: #ffffff25; }
+.chart polyline { fill: none; stroke: currentColor; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.chart span { margin-right: 1.2rem; font-weight: 600; }
+.happiness { color: #ffc75f; }
+.avgPollution { color: #ff7a90; } .avgTraffic { color: #5ce1ff; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .map { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .car, .smoke { animation: none; } }
